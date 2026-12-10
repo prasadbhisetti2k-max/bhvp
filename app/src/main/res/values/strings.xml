@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Study Planner</string>
+    <string name="widget_desc">Full study to-do list with one-tap completion</string>
+    <string name="widget_desc_compact">Exam countdown and top 3 priorities</string>
+</resources>

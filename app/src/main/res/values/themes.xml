@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.StudyPlanner" parent="android:Theme.Material.NoActionBar" />
+</resources>
