@@ -36,7 +36,7 @@ class ConfigActivity : ComponentActivity() {
 
         lifecycleScope.launch {
             val gid = GlanceAppWidgetManager(this@ConfigActivity).getGlanceIdBy(id)
-            initial = readCfg(getAppWidgetState<Preferences>(this@ConfigActivity, gid))
+                        initial = readCfg(getAppWidgetState(this@ConfigActivity, androidx.glance.state.PreferencesGlanceStateDefinition, gid))
         }
         setContent {
             val theme by applicationContext.themeFlow().collectAsState(initial = 0)
