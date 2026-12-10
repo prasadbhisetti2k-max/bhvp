@@ -12,10 +12,9 @@ import androidx.glance.action.ActionParameters
 import androidx.glance.action.actionParametersOf
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.CheckBox
-import androidx.glance.appwidget.CheckBoxDefaults
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.action.actionRunCallback
-import androidx.glance.appwidget.action.actionStartActivity
+import androidx.glance.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.lazy.LazyColumn
 import androidx.glance.appwidget.lazy.items
@@ -91,7 +90,6 @@ private fun TaskCheck(t: Task, fs: Float, pal: Pal) {
         onCheckedChange = actionRunCallback<ToggleAction>(actionParametersOf(ToggleAction.KEY to t.id)),
         text = (if (t.priority > 0) "! " else "") + t.title,
         style = TextStyle(color = ColorProvider(pal.text), fontSize = (14 * fs).sp),
-        colors = CheckBoxDefaults.colors(checkedColor = ColorProvider(pal.accent), uncheckedColor = ColorProvider(pal.text)),
         modifier = GlanceModifier.fillMaxWidth().padding(vertical = 2.dp)
     )
 }
