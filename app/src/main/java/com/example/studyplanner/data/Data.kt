@@ -90,7 +90,7 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
 
 @Database(entities = [Task::class, Exam::class, FocusSession::class, DayLog::class], version = 2, exportSchema = false)
 abstract class AppDb : RoomDatabase() {
-    abstract fun PlannerDao(): Dao
+    abstract fun dao(): PlannerDao
     companion object {
         @Volatile private var inst: AppDb? = null
         fun get(c: Context): AppDb = inst ?: synchronized(this) {
