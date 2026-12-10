@@ -53,7 +53,7 @@ data class DayLog(@PrimaryKey val day: Long, val tasksDone: Int)
 data class DayMinutes(val day: Long, val minutes: Int)
 
 @Dao
-interface Dao {
+interface PlannerDao {
     @Query("SELECT * FROM tasks WHERE dueDay <= :today AND (done = 0 OR doneDay = :today) ORDER BY done, priority DESC, id")
     fun observeToday(today: Long): Flow<List<Task>>
     @Query("SELECT * FROM tasks WHERE done = 0 AND dueDay <= :today ORDER BY priority DESC, id")
@@ -90,7 +90,7 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
 
 @Database(entities = [Task::class, Exam::class, FocusSession::class, DayLog::class], version = 2, exportSchema = false)
 abstract class AppDb : RoomDatabase() {
-    abstract fun dao(): Dao
+    abstract fun PlannerDao(): Dao
     companion object {
         @Volatile private var inst: AppDb? = null
         fun get(c: Context): AppDb = inst ?: synchronized(this) {
